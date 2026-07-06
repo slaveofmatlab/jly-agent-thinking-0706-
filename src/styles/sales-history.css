@@ -1,0 +1,1200 @@
+/* —— 销售：历史订单查询入口 —— */
+.platform-mobile .mobile-sales-hotel-panel__history-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 77, 0, 0.28);
+  background: linear-gradient(180deg, #fff4eb 0%, #ffe8d6 100%);
+  color: var(--color-brand-dark, #e64500);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.platform-mobile .mobile-sales-hotel-panel__history-entry:active {
+  opacity: 0.92;
+}
+
+/* —— 历史订单查询页 —— */
+.platform-mobile .sales-history-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.platform-mobile .sales-history-filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.platform-mobile .sales-history-chip {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-history-chip--active {
+  color: #fff;
+  border-color: var(--color-brand, #ff4d00);
+  background: var(--color-brand, #ff4d00);
+}
+
+.platform-mobile .sales-history-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 筛选行内下拉与日期按钮统一高度 */
+.platform-mobile .sales-history-filters__row .sales-history-city-select,
+.platform-mobile .sales-history-filters__row .sales-history-searchable-select__input,
+.platform-mobile .sales-history-filters__row .sales-history-chip--date {
+  min-height: 36px;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+.platform-mobile .sales-history-city-select,
+.platform-mobile .sales-history-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+}
+
+.platform-mobile .sales-history-city-select {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  padding: 8px 32px 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  box-sizing: border-box;
+}
+
+/* 可输入筛选的下拉选择 */
+.platform-mobile .sales-history-searchable-select {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.platform-mobile .sales-history-searchable-select__input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 32px 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  box-sizing: border-box;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.platform-mobile .sales-history-searchable-select__input:focus {
+  outline: none;
+  border-color: var(--color-brand, #ff4d00);
+  box-shadow: 0 0 0 2px rgba(255, 77, 0, 0.12);
+}
+
+.platform-mobile .sales-history-searchable-select__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.platform-mobile .sales-history-searchable-select__dropdown {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.platform-mobile .sales-history-searchable-select__option {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-ink, #1f2937);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.platform-mobile .sales-history-searchable-select__option--active {
+  color: var(--color-brand-dark, #e64500);
+  background: rgba(255, 77, 0, 0.08);
+}
+
+.platform-mobile .sales-history-searchable-select__option:active {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .sales-history-searchable-select__empty {
+  padding: 10px;
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* 采购：城市 + 品类 + 日期同一行三等分 */
+.platform-mobile .sales-history-filters__row--procurement {
+  flex-wrap: nowrap;
+}
+
+.platform-mobile .sales-history-filters__row--procurement .sales-history-city-select {
+  flex: 0 0 25%;
+  max-width: none;
+  min-width: 0;
+  padding: 8px 28px 8px 10px;
+  font-size: 12px;
+}
+
+.platform-mobile .sales-history-filters__row--procurement .sales-history-chip--date {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  min-height: 36px;
+}
+
+/* 销售/运营：两个下拉并排时各占一半，避免挤破行宽 */
+.platform-mobile .sales-history-filters__row:not(.sales-history-filters__row--procurement) .sales-history-city-select:nth-child(1):nth-last-child(3),
+.platform-mobile .sales-history-filters__row:not(.sales-history-filters__row--procurement) .sales-history-city-select:nth-child(2):nth-last-child(2) {
+  flex: 1 1 calc(50% - 4px);
+  max-width: calc(50% - 4px);
+}
+
+/* 主体 + 酒店并排：主体较窄，酒店选择框更宽 */
+.platform-mobile .sales-history-filters__row--branch-hotel > .sales-history-city-select {
+  flex: 0 1 40%;
+  max-width: 34%;
+  min-width: 96px;
+}
+
+.platform-mobile .sales-history-filters__row--branch-hotel > .sales-history-searchable-select {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+}
+
+.platform-mobile .sales-history-chip--date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.platform-mobile .sales-history-chip--date,
+.platform-mobile .sales-history-chip--date.sales-history-chip--active {
+  color: var(--color-ink, #1f2937);
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+/* —— 日期段选择器（底部弹层日历） —— */
+.platform-mobile .sales-date-picker {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.platform-mobile .sales-date-picker__scrim {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.platform-mobile .sales-date-picker__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 86%;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.platform-mobile .sales-date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .sales-date-picker__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-date-picker__close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-muted, #8a8a8a);
+  background: none;
+  border: none;
+}
+
+.platform-mobile .sales-date-picker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 8px 8px 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .sales-date-picker__weekday {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-date-picker__weekday--weekend {
+  color: var(--color-brand, #ff4d00);
+}
+
+.platform-mobile .sales-date-picker__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 8px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.platform-mobile .sales-date-picker__month-title {
+  margin: 12px 4px 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-date-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+}
+
+.platform-mobile .sales-date-picker__cell {
+  aspect-ratio: 1 / 1;
+}
+
+.platform-mobile .sales-date-picker__day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-date-picker__day--disabled {
+  color: #c7c7cc;
+}
+
+.platform-mobile .sales-date-picker__day--in-range {
+  background: rgba(255, 77, 0, 0.12);
+}
+
+.platform-mobile .sales-date-picker__day--start,
+.platform-mobile .sales-date-picker__day--end {
+  color: #fff;
+  background: rgba(255, 77, 0, 0.12);
+}
+
+.platform-mobile .sales-date-picker__day--start .sales-date-picker__day-num,
+.platform-mobile .sales-date-picker__day--end .sales-date-picker__day-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-brand, #ff4d00);
+}
+
+.platform-mobile .sales-date-picker__day-tag {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.platform-mobile .sales-date-picker__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .sales-date-picker__range-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+  background: linear-gradient(90deg, #ff4d00 0%, #e64500 100%);
+  border: none;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(255, 77, 0, 0.25);
+}
+
+.platform-mobile .sales-date-picker__footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.platform-mobile .sales-date-picker__summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-date-picker__confirm {
+  flex-shrink: 0;
+  padding: 11px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff7a3c 0%, #ff4d00 100%);
+}
+
+.platform-mobile .sales-date-picker__confirm:disabled {
+  opacity: 0.45;
+}
+
+.platform-mobile .sales-history-field-row {
+  display: flex;
+  gap: 8px;
+}
+
+.platform-mobile .sales-history-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  font-size: 14px;
+  color: var(--color-ink, #1f2937);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.platform-mobile .sales-history-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 32px 9px 12px;
+  font-size: 14px;
+  color: var(--color-ink, #1f2937);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 8px;
+}
+
+.platform-mobile .sales-history-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.platform-mobile .sales-history-summary-block {
+  margin-bottom: 6px;
+}
+
+.platform-mobile .sales-history-filters + .sales-history-summary-block {
+  margin-top: -6px;
+}
+
+.platform-mobile .sales-history-summary-block + .sales-history-summary-block {
+  margin-top: -10px;
+}
+
+.platform-mobile .sales-history-summary-block:last-of-type {
+  margin-bottom: 4px;
+}
+
+.platform-mobile .sales-history-summary__heading-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.platform-mobile .sales-history-summary__heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-history-summary__help {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-muted, #8a8a8a);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.platform-mobile .sales-history-summary__help[aria-expanded='true'] {
+  color: #fff;
+  border-color: var(--color-brand, #ff4d00);
+  background: var(--color-brand, #ff4d00);
+}
+
+.platform-mobile .sales-history-summary__tip {
+  flex: 1 1 100%;
+  margin: 0 0 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--color-muted, #8a8a8a);
+  background: #f5f5f5;
+}
+
+.platform-mobile .sales-history-summary__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.platform-mobile .sales-history-summary__item {
+  background: #fff1ec;
+  border-color: rgba(255, 77, 0, 0.28);
+}
+
+.platform-mobile .sales-history-summary__item strong {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #e64500;
+}
+
+.platform-mobile .sales-history-summary__item span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e64500;
+}
+
+.platform-mobile .sales-history-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 4px 2px 8px;
+}
+
+.platform-mobile .sales-history-list-toolbar__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-muted, #6b7280);
+}
+
+.platform-mobile .sales-history-expand-touch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 2px 10px 20px;
+  margin: -10px -2px -10px 0;
+  color: #e64500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.platform-mobile .sales-history-expand-touch:active {
+  opacity: 0.45;
+}
+
+.platform-mobile .sales-history-expand-touch__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.platform-mobile .sales-history-expand-touch__chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 14px;
+  height: 14px;
+}
+
+.platform-mobile .sales-history-expand-touch__chevron {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #e64500;
+}
+
+.platform-mobile .sales-history-expand-touch--expanded .sales-history-expand-touch__chevron {
+  border-top: none;
+  border-bottom: 5px solid #e64500;
+}
+
+.platform-mobile .sales-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-mobile .sales-history-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.platform-mobile .sales-history-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.platform-mobile .sales-history-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.platform-mobile .sales-history-card__toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -4px -4px 0;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.platform-mobile .sales-history-card__toggle:active {
+  opacity: 0.45;
+}
+
+.platform-mobile .sales-history-card__toggle-icon {
+  display: block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--color-muted, #8a8a8a);
+  transition: transform 0.2s ease;
+}
+
+.platform-mobile .sales-history-card__toggle--expanded .sales-history-card__toggle-icon {
+  border-top: none;
+  border-bottom: 5px solid var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-card__hotel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-history-card__city {
+  font-size: 11px;
+  color: var(--color-muted, #8a8a8a);
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f1f1f3;
+}
+
+.platform-mobile .sales-history-card__status {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.platform-mobile .sales-history-card__status--completed {
+  color: #1a7f37;
+  background: #e6f4ea;
+}
+
+.platform-mobile .sales-history-card__status--partial {
+  color: #b26a00;
+  background: #fff3e0;
+}
+
+.platform-mobile .sales-history-card__status--deferred {
+  color: #7c3aed;
+  background: #f1e9ff;
+}
+
+.platform-mobile .sales-history-card__meta {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-card__lines {
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.platform-mobile .sales-history-card__line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.platform-mobile .sales-history-card__line-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.platform-mobile .sales-history-card__line-name {
+  color: var(--color-ink, #1f2937);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.platform-mobile .sales-history-card__line-date {
+  font-size: 11px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-card__line-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-card__tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: #555;
+  background: #eee;
+}
+
+.platform-mobile .sales-history-card__tag--direct {
+  color: #c2410c;
+  background: #ffece1;
+}
+
+.platform-mobile .sales-history-card__tag--replenish {
+  color: #1d4ed8;
+  background: #e6edff;
+}
+
+.platform-mobile .sales-history-card__tag--urgent {
+  color: #b45309;
+  background: #fff3d6;
+}
+
+.platform-mobile .sales-history-card__tag--defer {
+  color: #7c3aed;
+  background: #f1e9ff;
+}
+
+.platform-mobile .sales-history-card__sign {
+  font-size: 10px;
+  color: #999;
+}
+
+.platform-mobile .sales-history-card__sign--done {
+  color: #1a7f37;
+}
+
+/* 品行（可下钻） */
+.platform-mobile .sales-history-card__skus {
+  margin: 8px 0 0;
+  padding: 4px 0 0;
+  list-style: none;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-mobile .sales-history-sku {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.platform-mobile .sales-history-sku:last-child {
+  border-bottom: none;
+}
+
+.platform-mobile .sales-history-sku__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 2px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.platform-mobile .sales-history-sku__btn:active {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.platform-mobile .sales-history-sku__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.platform-mobile .sales-history-sku__name {
+  font-size: 13px;
+  color: var(--color-ink, #1f2937);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.platform-mobile .sales-history-sku__sub {
+  font-size: 11px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-sku__right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.platform-mobile .sales-history-sku__signed {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.platform-mobile .sales-history-sku__signed--all {
+  color: #1a7f37;
+  background: #e6f4ea;
+}
+
+.platform-mobile .sales-history-sku__signed--partial {
+  color: #b26a00;
+  background: #fff3e0;
+}
+
+.platform-mobile .sales-history-sku__signed--none {
+  color: #8a8a8a;
+  background: #f1f1f1;
+}
+
+.platform-mobile .sales-history-sku__chevron {
+  font-size: 18px;
+  line-height: 1;
+  color: #c4c4c4;
+}
+
+/* 采购：按品总览卡片 */
+.platform-mobile .sales-history-sku-card {
+  padding: 0;
+}
+
+.platform-mobile .sales-history-sku-card .sales-history-sku__btn {
+  padding: 12px;
+}
+
+.platform-mobile .sales-history-sku__name--lg {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.platform-mobile .sales-history-sku-card__rate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 15px;
+  font-weight: 700;
+  color: #d97706;
+  line-height: 1.1;
+}
+
+.platform-mobile .sales-history-sku-card__rate-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-po-card__hotel {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-muted, #6b7280);
+}
+
+/* PO 下钻明细 */
+.platform-mobile .sales-po-hint {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-po-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.platform-mobile .sales-po-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.platform-mobile .sales-po-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.platform-mobile .sales-po-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .sales-po-card__no {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-po-card__fields {
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.platform-mobile .sales-po-card__field {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.platform-mobile .sales-po-card__field dt {
+  flex: 0 0 6em;
+  margin: 0;
+  color: var(--color-muted, #8a8a8a);
+  font-weight: 500;
+}
+
+.platform-mobile .sales-po-card__field dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-po-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-po-card__qty {
+  font-weight: 600;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .sales-po-card__supplier {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+.platform-mobile .sales-history-summary__unit {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted, #8a8a8a);
+}
+
+
+.platform-mobile .sales-history-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-muted, #8a8a8a);
+}
+
+/* 采购 dock · 履约总览 */
+.platform-mobile .procurement-fulfillment-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.platform-mobile .procurement-fulfillment-overview--embedded {
+  background: transparent;
+}
+
+.platform-mobile .procurement-fulfillment-overview__filters {
+  margin-bottom: 2px;
+}
+
+.platform-mobile .procurement-fulfillment-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .procurement-fulfillment-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-mobile .procurement-fulfillment-item__btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.platform-mobile .procurement-fulfillment-item__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.platform-mobile .procurement-fulfillment-item__name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .procurement-fulfillment-item__meta {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-muted, #8a8a8a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.platform-mobile .procurement-fulfillment-item__right {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.platform-mobile .procurement-fulfillment-item__rate {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink, #1f2937);
+}
+
+.platform-mobile .procurement-fulfillment-item__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.platform-mobile .procurement-fulfillment-item__badge--none {
+  color: #6b7280;
+  background: rgba(107, 114, 128, 0.12);
+}
+
+.platform-mobile .procurement-fulfillment-item__badge--partial {
+  color: #e64500;
+  background: rgba(255, 77, 0, 0.12);
+}
+
+.platform-mobile .procurement-fulfillment-item__badge--done {
+  color: #15803d;
+  background: rgba(21, 128, 61, 0.12);
+}
+
+.platform-mobile .procurement-fulfillment-item__chevron {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--color-muted, #8a8a8a);
+}
